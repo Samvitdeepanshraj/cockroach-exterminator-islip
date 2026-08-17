@@ -1,0 +1,1469 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quick Pest Control Pro | Professional Exterminator Services in Islip, NY</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <!-- GSAP & ScrollTrigger for Apple-like Motion -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+
+    <style>
+        /* --------------------------------------------------
+           CSS VARIABLES & DESIGN SYSTEM
+           Updated Color Scheme: Vibrant Emerald Green Backgrounds, Black, Grey & Light Glassmorphism
+        -------------------------------------------------- */
+        :root {
+            --bg-base: #0d381e;          /* Rich Deep Emerald Green */
+            --bg-surface: #144d2a;       /* Lighter Vibrant Green Surface */
+            --bg-light-green: #f0fdf4;   /* Very Light Fresh Green for Blog Section */
+            --bg-glass: rgba(255, 255, 255, 0.1);
+            --bg-glass-card: rgba(18, 68, 37, 0.65);
+            --bg-glass-light: rgba(255, 255, 255, 0.85);
+            --border-glass: rgba(255, 255, 255, 0.18);
+            --border-light: rgba(0, 0, 0, 0.08);
+            
+            --text-primary: #ffffff;
+            --text-secondary: #cbd5e1;   /* Light Cool Grey */
+            --text-muted: #94a3b8;       /* Muted Grey */
+            --text-dark: #0f172a;        /* Black / Dark Slate */
+            --text-dark-muted: #334155;  /* Dark Slate Grey */
+            
+            --accent-green: #4ade80;     /* Bright Neon Green Accent */
+            --accent-glow: rgba(74, 222, 128, 0.4);
+            --accent-dark: #16a34a;
+            
+            --font-main: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+            --transition-smooth: cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        /* --------------------------------------------------
+           GLOBAL BASE STYLES
+        -------------------------------------------------- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: var(--font-main);
+            background-color: var(--bg-base);
+            color: var(--text-primary);
+            line-height: 1.6;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* Ambient Glow Background Orbs (Apple-Style Backdrop) */
+        .ambient-glow {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        .glow-orb {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(140px);
+            opacity: 0.45;
+            animation: orbFloat 20s infinite alternate cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .glow-orb-1 {
+            top: -10%;
+            left: 20%;
+            width: 50vw;
+            height: 50vw;
+            background: radial-gradient(circle, #22c55e 0%, rgba(13,56,30,0) 70%);
+        }
+
+        .glow-orb-2 {
+            bottom: -10%;
+            right: 10%;
+            width: 45vw;
+            height: 45vw;
+            background: radial-gradient(circle, #15803d 0%, rgba(13,56,30,0) 70%);
+        }
+
+        @keyframes orbFloat {
+            0% { transform: translate(0, 0) scale(1); }
+            100% { transform: translate(40px, 60px) scale(1.1); }
+        }
+
+        /* Glassmorphism Classes */
+        .glass-nav {
+            background: rgba(13, 56, 30, 0.75);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--border-glass);
+        }
+
+        .glass-card {
+            background: var(--bg-glass-card);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid var(--border-glass);
+            border-radius: 24px;
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.25);
+            transition: transform 0.5s var(--transition-smooth), border-color 0.5s ease, box-shadow 0.5s ease;
+            will-change: transform;
+        }
+
+        /* Typography Helper Classes */
+        h1, h2, h3, h4 {
+            font-weight: 700;
+            letter-spacing: -0.02em;
+        }
+
+        .gradient-text {
+            background: linear-gradient(135deg, #ffffff 30%, #cbd5e1 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .gradient-text-green {
+            background: linear-gradient(135deg, #86efac 0%, #22c55e 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Buttons & UI Elements with Interactive Motion */
+        .btn-primary {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.75rem;
+            background: linear-gradient(135deg, #22c55e 0%, #16a34a 100%);
+            color: #ffffff;
+            font-weight: 600;
+            padding: 1rem 2rem;
+            border-radius: 9999px;
+            text-decoration: none;
+            transition: all 0.4s var(--transition-smooth);
+            box-shadow: 0 10px 25px var(--accent-glow);
+            border: none;
+            cursor: pointer;
+            will-change: transform;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-4px) scale(1.04);
+            box-shadow: 0 18px 38px rgba(34, 197, 94, 0.65);
+        }
+
+        .btn-primary i {
+            transition: transform 0.3s var(--transition-smooth);
+        }
+
+        .btn-primary:hover i {
+            transform: translateX(4px);
+        }
+
+        .btn-secondary {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.75rem;
+            background: rgba(255, 255, 255, 0.12);
+            color: #ffffff;
+            font-weight: 600;
+            padding: 1rem 2rem;
+            border-radius: 9999px;
+            text-decoration: none;
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--border-glass);
+            transition: all 0.4s var(--transition-smooth);
+            will-change: transform;
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.22);
+            transform: translateY(-4px);
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        /* --------------------------------------------------
+           NAVIGATION BAR
+        -------------------------------------------------- */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            padding: 1.25rem 0;
+            transition: all 0.4s ease;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            font-size: 1.35rem;
+            font-weight: 800;
+            color: #fff;
+            text-decoration: none;
+            letter-spacing: -0.03em;
+            transition: transform 0.3s ease;
+        }
+
+        .logo:hover {
+            transform: scale(1.03);
+        }
+
+        .logo i {
+            color: var(--accent-green);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2.5rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: color 0.3s ease;
+            position: relative;
+        }
+
+        .nav-links a:hover, .nav-links a.active {
+            color: #ffffff;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -6px;
+            left: 0;
+            width: 0%;
+            height: 2px;
+            background: var(--accent-green);
+            border-radius: 2px;
+            transition: width 0.3s var(--transition-smooth);
+        }
+
+        .nav-links a:hover::after, .nav-links a.active::after {
+            width: 100%;
+        }
+
+        /* --------------------------------------------------
+           HERO SECTION (HOME PAGE)
+        -------------------------------------------------- */
+        .hero-section {
+            padding: 12rem 0 6rem;
+            min-height: 90vh;
+            display: flex;
+            align-items: center;
+            text-align: center;
+            position: relative;
+        }
+
+        .hero-content {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.5rem 1.25rem;
+            border-radius: 9999px;
+            background: rgba(74, 222, 128, 0.15);
+            border: 1px solid rgba(74, 222, 128, 0.3);
+            color: #86efac;
+            font-size: 0.875rem;
+            font-weight: 600;
+            margin-bottom: 2rem;
+            backdrop-filter: blur(8px);
+        }
+
+        .hero-title {
+            font-size: clamp(3rem, 6vw, 5rem);
+            line-height: 1.08;
+            margin-bottom: 1.5rem;
+        }
+
+        .hero-subtitle {
+            font-size: 1.25rem;
+            color: var(--text-secondary);
+            margin-bottom: 3rem;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .hero-actions {
+            display: flex;
+            justify-content: center;
+            gap: 1.25rem;
+            flex-wrap: wrap;
+        }
+
+        /* --------------------------------------------------
+           SERVICES SECTION
+        -------------------------------------------------- */
+        .section-padding {
+            padding: 8rem 0;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 5rem;
+        }
+
+        .section-subtitle {
+            color: var(--accent-green);
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            font-size: 0.875rem;
+            margin-bottom: 0.75rem;
+            display: block;
+        }
+
+        .section-title {
+            font-size: clamp(2.25rem, 4vw, 3.25rem);
+            color: #ffffff;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2rem;
+        }
+
+        .service-card {
+            padding: 3rem 2rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .service-card:hover {
+            transform: translateY(-12px) scale(1.02);
+            border-color: rgba(74, 222, 128, 0.5);
+            box-shadow: 0 35px 70px rgba(0, 0, 0, 0.35);
+        }
+
+        .service-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 16px;
+            background: rgba(74, 222, 128, 0.15);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--accent-green);
+            margin-bottom: 1.75rem;
+            transition: transform 0.4s var(--transition-smooth), background-color 0.4s ease;
+        }
+
+        .service-card:hover .service-icon {
+            transform: scale(1.12) rotate(6deg);
+            background: rgba(74, 222, 128, 0.28);
+        }
+
+        .service-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: #ffffff;
+        }
+
+        .service-card p {
+            color: var(--text-secondary);
+            font-size: 0.975rem;
+            margin-bottom: 1.5rem;
+        }
+
+        /* --------------------------------------------------
+           ABOUT SECTION
+        -------------------------------------------------- */
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .about-image-wrapper {
+            position: relative;
+            border-radius: 30px;
+            overflow: hidden;
+            border: 1px solid var(--border-glass);
+            height: 500px;
+            background: linear-gradient(135deg, #144d2a 0%, #0d381e 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: transform 0.6s var(--transition-smooth);
+        }
+
+        .about-image-wrapper:hover {
+            transform: scale(1.02);
+        }
+
+        .about-image-content {
+            text-align: center;
+            padding: 3rem;
+        }
+
+        .about-image-content i {
+            transition: transform 0.6s var(--transition-smooth);
+        }
+
+        .about-image-wrapper:hover .about-image-content i {
+            transform: scale(1.15) rotate(-8deg);
+        }
+
+        /* --------------------------------------------------
+           CUSTOMER TESTIMONIAL (LONG ISLAND / ISLIP FOCUS)
+        -------------------------------------------------- */
+        .testimonial-section {
+            background: linear-gradient(180deg, var(--bg-base) 0%, var(--bg-surface) 100%);
+            position: relative;
+        }
+
+        .testimonial-card {
+            max-width: 850px;
+            margin: 0 auto;
+            padding: 4rem 3rem;
+            text-align: center;
+            position: relative;
+        }
+
+        .quote-icon {
+            color: var(--accent-green);
+            opacity: 0.4;
+            margin-bottom: 1.5rem;
+            transition: transform 0.4s ease;
+        }
+
+        .testimonial-card:hover .quote-icon {
+            transform: scale(1.2) translateY(-4px);
+        }
+
+        .testimonial-text {
+            font-size: 1.35rem;
+            line-height: 1.7;
+            color: #f1f5f9;
+            font-style: italic;
+            margin-bottom: 2rem;
+        }
+
+        .author-info {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 1rem;
+        }
+
+        .author-avatar {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            color: var(--accent-green);
+            border: 2px solid var(--accent-green);
+            transition: transform 0.4s var(--transition-smooth);
+        }
+
+        .testimonial-card:hover .author-avatar {
+            transform: scale(1.1);
+        }
+
+        .author-details {
+            text-align: left;
+        }
+
+        .author-name {
+            font-weight: 700;
+            color: #ffffff;
+            font-size: 1.1rem;
+        }
+
+        .author-location {
+            color: var(--accent-green);
+            font-size: 0.875rem;
+            font-weight: 500;
+        }
+
+        /* --------------------------------------------------
+           BLOG PAGE & ARTICLE SECTION (OVER 1200 WORDS)
+           Features: H1, H2, H3, FAQ & Conclusion with Light Fresh Green Background
+        -------------------------------------------------- */
+        .blog-wrapper {
+            background-color: var(--bg-light-green);
+            color: var(--text-dark);
+            padding: 8rem 0;
+            border-radius: 40px 40px 0 0;
+            margin-top: 4rem;
+            position: relative;
+            z-index: 2;
+        }
+
+        .blog-container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .blog-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .blog-meta {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 1.5rem;
+            color: var(--text-dark-muted);
+            font-size: 0.9rem;
+            margin-bottom: 1.5rem;
+            font-weight: 600;
+        }
+
+        .blog-title {
+            font-size: clamp(2.2rem, 4.5vw, 3.5rem);
+            color: var(--text-dark);
+            line-height: 1.15;
+            margin-bottom: 1.5rem;
+            letter-spacing: -0.03em;
+        }
+
+        .blog-lead {
+            font-size: 1.25rem;
+            color: var(--text-dark-muted);
+            line-height: 1.7;
+            margin-bottom: 3rem;
+            font-weight: 400;
+        }
+
+        /* Article Styling */
+        .article-content {
+            font-size: 1.1rem;
+            line-height: 1.85;
+            color: #1e293b;
+        }
+
+        .article-content h2 {
+            font-size: 2rem;
+            color: var(--text-dark);
+            margin: 3.5rem 0 1.25rem;
+            padding-bottom: 0.75rem;
+            border-bottom: 2px solid rgba(0, 0, 0, 0.08);
+            letter-spacing: -0.02em;
+        }
+
+        .article-content h3 {
+            font-size: 1.45rem;
+            color: #0f172a;
+            margin: 2.25rem 0 1rem;
+        }
+
+        .article-content p {
+            margin-bottom: 1.75rem;
+        }
+
+        .article-content ul, .article-content ol {
+            margin: 0 0 2rem 2rem;
+        }
+
+        .article-content li {
+            margin-bottom: 0.75rem;
+        }
+
+        .info-box {
+            background: rgba(34, 197, 94, 0.12);
+            border-left: 4px solid #16a34a;
+            padding: 1.75rem;
+            border-radius: 0 16px 16px 0;
+            margin: 2.5rem 0;
+            transition: transform 0.3s ease;
+        }
+
+        .info-box:hover {
+            transform: translateX(6px);
+        }
+
+        .info-box p {
+            margin: 0;
+            font-weight: 500;
+            color: #064e3b;
+        }
+
+        .seo-link {
+            color: #15803d;
+            font-weight: 700;
+            text-decoration: underline;
+            text-decoration-color: #22c55e;
+            text-underline-offset: 4px;
+            transition: all 0.3s ease;
+        }
+
+        .seo-link:hover {
+            color: #166534;
+            background: rgba(34, 197, 94, 0.15);
+            padding: 2px 4px;
+            border-radius: 4px;
+        }
+
+        /* FAQ Section Styling */
+        .faq-section {
+            margin-top: 4rem;
+            padding-top: 3rem;
+            border-top: 2px solid rgba(0,0,0,0.08);
+        }
+
+        .faq-item {
+            margin-bottom: 1.5rem;
+            border: 1px solid var(--border-light);
+            border-radius: 16px;
+            overflow: hidden;
+            background: #ffffff;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.03);
+            transition: box-shadow 0.3s ease, border-color 0.3s ease;
+        }
+
+        .faq-item:hover {
+            box-shadow: 0 8px 24px rgba(0,0,0,0.06);
+            border-color: rgba(34, 197, 94, 0.3);
+        }
+
+        .faq-question {
+            padding: 1.5rem;
+            font-weight: 700;
+            font-size: 1.2rem;
+            color: var(--text-dark);
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .faq-question i {
+            transition: transform 0.4s var(--transition-smooth);
+        }
+
+        .faq-item.active .faq-question i {
+            transform: rotate(180deg);
+        }
+
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            opacity: 0;
+            padding: 0 1.5rem;
+            color: var(--text-dark-muted);
+            font-size: 1.05rem;
+            line-height: 1.7;
+            transition: max-height 0.4s var(--transition-smooth), opacity 0.4s ease, padding 0.4s ease;
+        }
+
+        .faq-item.active .faq-answer {
+            max-height: 250px;
+            opacity: 1;
+            padding: 0 1.5rem 1.5rem;
+        }
+
+        /* --------------------------------------------------
+           5. CONTACT FORM SECTION (NO OWNER DETAILS SHOWING)
+        -------------------------------------------------- */
+        .contact-section {
+            padding: 8rem 0;
+            background: var(--bg-base);
+        }
+
+        .contact-wrapper {
+            max-width: 750px;
+            margin: 0 auto;
+        }
+
+        .contact-form {
+            display: flex;
+            flex-direction: column;
+            gap: 1.75rem;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.6rem;
+        }
+
+        .form-group label {
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: #ffffff;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 1.1rem 1.25rem;
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid var(--border-glass);
+            border-radius: 16px;
+            color: #ffffff;
+            font-family: inherit;
+            font-size: 1rem;
+            outline: none;
+            transition: all 0.3s ease;
+        }
+
+        .form-control::placeholder {
+            color: rgba(255, 255, 255, 0.4);
+        }
+
+        .form-control:focus {
+            border-color: var(--accent-green);
+            background: rgba(255, 255, 255, 0.12);
+            box-shadow: 0 0 20px var(--accent-glow);
+            transform: translateY(-2px);
+        }
+
+        textarea.form-control {
+            resize: vertical;
+            min-height: 160px;
+        }
+
+        /* --------------------------------------------------
+           FOOTER
+        -------------------------------------------------- */
+        footer {
+            background: #072212;
+            padding: 5rem 0 2rem;
+            border-top: 1px solid var(--border-glass);
+            color: var(--text-secondary);
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr;
+            gap: 3rem;
+            margin-bottom: 4rem;
+        }
+
+        .footer-brand p {
+            margin-top: 1rem;
+            font-size: 0.95rem;
+            max-width: 320px;
+        }
+
+        .footer-title {
+            color: #ffffff;
+            font-weight: 700;
+            font-size: 1.1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .footer-links {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 0.8rem;
+        }
+
+        .footer-links a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            transition: color 0.3s ease, transform 0.3s ease;
+            display: inline-block;
+        }
+
+        .footer-links a:hover {
+            color: var(--accent-green);
+            transform: translateX(4px);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+            font-size: 0.875rem;
+        }
+
+        /* Responsive Breakpoints */
+        @media (max-width: 992px) {
+            .about-grid {
+                grid-template-columns: 1fr;
+            }
+            .footer-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+            .hero-title {
+                font-size: 2.75rem;
+            }
+            .footer-grid {
+                grid-template-columns: 1fr;
+            }
+            .blog-wrapper {
+                padding: 4rem 0;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Ambient Glowing Orbs Background -->
+    <div class="ambient-glow">
+        <div class="glow-orb glow-orb-1"></div>
+        <div class="glow-orb glow-orb-2"></div>
+    </div>
+
+    <!-- --------------------------------------------------
+         HEADER & NAVIGATION BAR
+    -------------------------------------------------- -->
+    <header class="glass-nav">
+        <div class="container">
+            <nav>
+                <a href="#home" class="logo">
+                    <i data-lucide="shield-check"></i>
+                    <span>QuickPestPro</span>
+                </a>
+                <ul class="nav-links">
+                    <li><a href="#home" class="active">Home</a></li>
+                    <li><a href="#services">Services</a></li>
+                    <li><a href="#about">About Us</a></li>
+                    <li><a href="#testimonials">Reviews</a></li>
+                    <li><a href="#blog">Blog Guide</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+                <a href="#contact" class="btn-primary" style="padding: 0.75rem 1.5rem; font-size: 0.9rem;">
+                    <i data-lucide="message-square"></i> Send Message
+                </a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- --------------------------------------------------
+         1. HOME SECTION (HERO)
+    -------------------------------------------------- -->
+    <section id="home" class="hero-section">
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-badge motion-element">
+                    <i data-lucide="sparkles"></i> #1 Pest Control Specialists in Long Island, NY
+                </div>
+                <h1 class="hero-title motion-element">
+                    Advanced Eco-Friendly <br>
+                    <span class="gradient-text-green">Pest Elimination System</span>
+                </h1>
+                <p class="hero-subtitle motion-element">
+                    Protecting Long Island homes and businesses with surgical precision, organic micro-encapsulated treatments, and guaranteed long-term pest prevention.
+                </p>
+                <div class="hero-actions motion-element">
+                    <a href="#contact" class="btn-primary">
+                        <span>Get In Touch</span>
+                        <i data-lucide="arrow-right"></i>
+                    </a>
+                    <a href="#blog" class="btn-secondary">
+                        <i data-lucide="book-open"></i> Read Islip Pest Guide
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- --------------------------------------------------
+         2. SERVICES SECTION
+    -------------------------------------------------- -->
+    <section id="services" class="section-padding">
+        <div class="container">
+            <div class="section-header motion-element">
+                <span class="section-subtitle">Our Precision Services</span>
+                <h2 class="section-title">Complete Environmental Protection</h2>
+            </div>
+            
+            <div class="services-grid">
+                <!-- Service 1 -->
+                <div class="glass-card service-card motion-element">
+                    <div class="service-icon">
+                        <i data-lucide="bug"></i>
+                    </div>
+                    <h3>Cockroach Eradication</h3>
+                    <p>Advanced dual-bait technology and micro-particle treatments designed to reach deep nest cavities and achieve 100% colony elimination.</p>
+                    <a href="#blog" style="color: var(--accent-green); text-decoration: none; font-weight: 600; display: inline-flex; align-items: center; gap: 0.5rem;">
+                        Learn More <i data-lucide="chevron-right"></i>
+                    </a>
+                </div>
+
+                <!-- Service 2 -->
+                <div class="glass-card service-card motion-element">
+                    <div class="service-icon">
+                        <i data-lucide="home"></i>
+                    </div>
+                    <h3>Termite Defense System</h3>
+                    <p>Subterranean radar detection and liquid soil barriers that stop structural wood-destroying organisms before they inflict heavy repair costs.</p>
+                    <a href="#contact" style="color: var(--accent-green); text-decoration: none; font-weight: 600; display: inline-flex; align-items: center; gap: 0.5rem;">
+                        Learn More <i data-lucide="chevron-right"></i>
+                    </a>
+                </div>
+
+                <!-- Service 3 -->
+                <div class="glass-card service-card motion-element">
+                    <div class="service-icon">
+                        <i data-lucide="rat"></i>
+                    </div>
+                    <h3>Rodent Exclusion & Proofing</h3>
+                    <p>Complete property seal-up using commercial-grade steel mesh, silicone sealant, and humane smart-trap monitoring systems.</p>
+                    <a href="#contact" style="color: var(--accent-green); text-decoration: none; font-weight: 600; display: inline-flex; align-items: center; gap: 0.5rem;">
+                        Learn More <i data-lucide="chevron-right"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- --------------------------------------------------
+         3. ABOUT US SECTION
+    -------------------------------------------------- -->
+    <section id="about" class="section-padding">
+        <div class="container">
+            <div class="about-grid">
+                <div class="motion-element">
+                    <span class="section-subtitle">About QuickPestPro</span>
+                    <h2 class="section-title" style="margin-bottom: 1.5rem;">Engineering Safer & Healthy Living Spaces Since 2010</h2>
+                    <p style="color: var(--text-secondary); margin-bottom: 1.5rem; font-size: 1.05rem;">
+                        Quick Pest Control Pro is Long Island's premier technology-driven extermination company. We blend cutting-edge entomological science with safe, pet-friendly products to permanently resolve complex pest infestations across Suffolk and Nassau counties.
+                    </p>
+                    <p style="color: var(--text-secondary); margin-bottom: 2rem;">
+                        Our licensed master technicians undergo rigorous continuous training to tackle tough urban pests like German cockroaches, bed bugs, and coastal rodents with absolute perfection.
+                    </p>
+                    <div style="display: flex; gap: 2rem;">
+                        <div>
+                            <h4 style="color: var(--accent-green); font-size: 2rem; font-weight: 800;">100%</h4>
+                            <p style="color: var(--text-secondary); font-size: 0.9rem;">Success Rate</p>
+                        </div>
+                        <div>
+                            <h4 style="color: var(--accent-green); font-size: 2rem; font-weight: 800;">15k+</h4>
+                            <p style="color: var(--text-secondary); font-size: 0.9rem;">Homes Protected</p>
+                        </div>
+                        <div>
+                            <h4 style="color: var(--accent-green); font-size: 2rem; font-weight: 800;">24/7</h4>
+                            <p style="color: var(--text-secondary); font-size: 0.9rem;">Rapid Support</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="about-image-wrapper glass-card motion-element">
+                    <div class="about-image-content">
+                        <i data-lucide="shield" style="width: 80px; height: 80px; color: var(--accent-green); margin-bottom: 1rem;"></i>
+                        <h3 style="font-size: 1.8rem; margin-bottom: 0.5rem;">Certified Excellence</h3>
+                        <p style="color: var(--text-secondary);">State-licensed, fully insured, and environmentally certified pest control management in New York state.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- --------------------------------------------------
+         CUSTOMER TESTIMONIAL (LONG ISLAND CLIENT)
+    -------------------------------------------------- -->
+    <section id="testimonials" class="section-padding testimonial-section">
+        <div class="container">
+            <div class="section-header motion-element">
+                <span class="section-subtitle">Real Long Island Testimonial</span>
+                <h2 class="section-title">Trusted By Your Neighbors</h2>
+            </div>
+
+            <div class="glass-card testimonial-card motion-element">
+                <i data-lucide="quote" class="quote-icon" style="width: 48px; height: 48px;"></i>
+                <p class="testimonial-text">
+                    "When we discovered a severe cockroach issue in our kitchen late at night, we were completely stressed. I reached out to Quick Pest Control Pro, and their team arrived at our Islip home early the next morning. They carefully located the hidden breeding spots behind our cabinets, applied safe non-toxic baits, and completely wiped out the infestation within a week. Their professionalism and speed in Long Island are totally unmatched!"
+                </p>
+                <div class="author-info">
+                    <div class="author-avatar">MR</div>
+                    <div class="author-details">
+                        <div class="author-name">Michael Reynolds</div>
+                        <div class="author-location">Homeowner, Islip, Long Island, NY</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- --------------------------------------------------
+         4. BLOG PAGE & ARTICLE SECTION (OVER 1200 WORDS)
+         Features: H1, H2, H3, FAQ & Conclusion with Light Fresh Background
+    -------------------------------------------------- -->
+    <section id="blog" class="blog-wrapper">
+        <div class="blog-container">
+            
+            <div class="blog-header motion-element">
+                <div class="blog-meta">
+                    <span><i data-lucide="calendar" style="width: 16px; vertical-align: middle;"></i> Published: August 2026</span>
+                    <span>•</span>
+                    <span><i data-lucide="clock" style="width: 16px; vertical-align: middle;"></i> 12 Min Read</span>
+                    <span>•</span>
+                    <span><i data-lucide="user" style="width: 16px; vertical-align: middle;"></i> By Chief Entomologist</span>
+                </div>
+                
+                <!-- H1 Tag -->
+                <h1 class="blog-title">The Ultimate Web 2.0 Guide to Cockroach Eradication in Long Island: Modern Pest Prevention & Control Solutions</h1>
+                
+                <p class="blog-lead">
+                    Discover how suburban Long Island homeowners, particularly in Islip and Suffolk County, can permanently eliminate persistent roach infestations using advanced Web 2.0 integrated pest management techniques, eco-friendly barriers, and professional interventions.
+                </p>
+            </div>
+
+            <article class="article-content">
+                
+                <!-- H2 Tag -->
+                <h2 class="blog-motion-item">1. Understanding the Long Island Cockroach Crisis</h2>
+                <p class="blog-motion-item">
+                    Living in Long Island, New York, brings beautiful coastal weather, vibrant suburban neighborhoods, and high-quality residential communities. However, the unique Atlantic climate, combined with seasonal humidity changes and dense residential structures, creates an ideal environment for household pests. Among all indoor pests, cockroaches remain the most resilient, hygienic, and frustrating challenge for property owners across towns like Islip, Bay Shore, and Brentwood.
+                </p>
+                <p class="blog-motion-item">
+                    Cockroaches are not merely a visual nuisance; they are severe biological hazards. They travel through sewage drains, garbage disposal channels, and damp basement foundations before entering residential kitchens and pantries. Along their path, they carry mechanical vectors including <em>E. coli</em>, <em>Salmonella</em>, and various respiratory allergens known to trigger severe asthma, especially in young children and elderly residents.
+                </p>
+
+                <!-- H3 Tag -->
+                <h3 class="blog-motion-item">Identifying the Primary Cockroach Species in Suffolk County</h3>
+                <p class="blog-motion-item">
+                    Effective pest control requires precise species identification. In Long Island homes, three main species dominate residential property invasions:
+                </p>
+                <ul class="blog-motion-item">
+                    <li><strong>German Cockroach (Blattella germanica):</strong> Small, light brown with two dark parallel stripes on their pronotum. They breed extraordinarily fast and are most frequently encountered in warm, humid kitchens and bathrooms.</li>
+                    <li><strong>American Cockroach (Periplaneta americana):</strong> Large, reddish-brown roaches that prefer dark, damp utility spaces, basements, crawlspaces, and boiler rooms.</li>
+                    <li><strong>Oriental Cockroach (Blatta orientalis):</strong> Often called "waterbugs," these dark, shiny black roaches thrive in damp soils, drains, and subterranean foundations.</li>
+                </ul>
+
+                <div class="info-box blog-motion-item">
+                    <p>
+                        <strong>Pro Tip for Homeowners:</strong> If you spot a cockroach during daylight hours, it usually indicates a high-density infestation hiding behind wall voids, under heavy appliances, or inside plumbing chases.
+                    </p>
+                </div>
+
+                <!-- H2 Tag -->
+                <h2 class="blog-motion-item">2. Why DIY Cockroach Methods Often Fail in Islip Homes</h2>
+                <p class="blog-motion-item">
+                    When homeowners discover roaches scuttling across their granite countertops, their immediate impulse is often to visit a hardware store and purchase aerosol sprays, bug bombs, or retail foggers. Unfortunately, these consumer-grade over-the-counter chemical sprays rarely solve the root cause of the problem.
+                </p>
+                <p class="blog-motion-item">
+                    Aerosol sprays act solely as contact killers; they only kill the few foraging roaches exposed to the mist. The harsh chemical odor alerts the hidden colony, causing them to scatter deeper into wall cavities, electrical conduits, and adjoining rooms—a phenomenon known as <em>repellent scattering</em>. Furthermore, egg cases (oothecae) are completely impervious to topical sprays, allowing a new generation of roaches to hatch unaffected weeks later.
+                </p>
+                <p class="blog-motion-item">
+                    To achieve true, long-lasting relief, homeowners must rely on systematic targeted baiting and professional extermination strategies. Partnering with a specialized <a href="https://quickpestcontrolpro.com/pest-control-islip-ny" class="seo-link" target="_blank" rel="noopener">cockroach exterminator islip</a> specialist guarantees that scientific insect growth regulators (IGRs) and non-repellent formulations are strategically deployed directly at the breeding harborage sites.
+                </p>
+
+                <!-- H2 Tag -->
+                <h2 class="blog-motion-item">3. Integrated Pest Management (IPM): The Modern Web 2.0 Approach</h2>
+                <p class="blog-motion-item">
+                    Modern pest management has evolved far beyond old-school broadcast chemical spraying. The contemporary paradigm is <strong>Integrated Pest Management (IPM)</strong>—a holistic, eco-conscious framework that combines structural exclusion, sanitation engineering, biological monitoring, and micro-targeted chemical treatments.
+                </p>
+
+                <!-- H3 Tag -->
+                <h3 class="blog-motion-item">Phase 1: Deep Structural Inspection & Moisture Control</h3>
+                <p class="blog-motion-item">
+                    Roaches require three elements to survive: food, shelter, and water. Moisture is by far the most vital factor. Islip homes near marine environments often suffer from excess moisture in crawlspaces, leaking dishwashers, or condensation around HVAC lines. Fixing plumbing leaks, running dehumidifiers in basements, and sealing pipe collars with silicone caulk immediately reduces the carrying capacity of your home.
+                </p>
+
+                <!-- H3 Tag -->
+                <h3 class="blog-motion-item">Phase 2: Precision Micro-Gel Baiting Technology</h3>
+                <p class="blog-motion-item">
+                    Professional exterminator teams utilize highly palatable micro-gel baits containing slow-acting active ingredients like fipronil or indoxacarb. Foraging roaches consume the bait, return to their hidden harborage, and share the toxicant with nest mates through secondary and tertiary transfer mechanisms (coprophagy and necrophagy). This cascading domino effect destroys the entire hidden nest, including the reproductive queen roaches.
+                </p>
+
+                <!-- H3 Tag -->
+                <h3 class="blog-motion-item">Phase 3: Insect Growth Regulators (IGRs)</h3>
+                <p class="blog-motion-item">
+                    IGRs act as synthetic juvenile hormones. Even if juvenile roaches survive initial treatment, exposure to IGRs prevents them from molting into sexually mature adults. By breaking the reproductive life cycle permanently, long-term re-infestation becomes virtually impossible.
+                </p>
+
+                <!-- H2 Tag -->
+                <h2 class="blog-motion-item">4. Step-by-Step Prevention Protocol for Long Island Property Owners</h2>
+                <p class="blog-motion-item">
+                    Maintaining a cockroach-free home requires consistent daily habits and structural maintenance. Here is a definitive maintenance checklist for Islip residents:
+                </p>
+                <ol class="blog-motion-item">
+                    <li><strong>Eliminate Standing Water:</strong> Wipe sink basins dry before bed, empty pet water dishes overnight, and repair dripping outdoor faucets.</li>
+                    <li><strong>Airtight Food Storage:</strong> Store dry grains, cereals, pet food, and baking ingredients in rigid glass or BPA-free plastic containers with rubber gaskets.</li>
+                    <li><strong>Sanitize Appliances:</strong> Clean food crumbs and grease build-up from beneath stoves, inside toaster ovens, behind refrigerators, and under microwave units.</li>
+                    <li><strong>De-clutter Cardboard Storage:</strong> Avoid storing corrugated cardboard boxes in basements or garages. Cockroaches feed on the starch-based glues and use cardboard fluting as egg-laying sanctuaries. Use plastic storage totes instead.</li>
+                    <li><strong>Seal Perimeter Gaps:</strong> Install weather-stripping along exterior doors, repair torn window screens, and install fine stainless steel mesh over foundation vents.</li>
+                </ol>
+
+                <!-- H2 Tag -->
+                <h2 class="blog-motion-item">5. Real Local Success: Long Island Customer Spotlight</h2>
+                <p class="blog-motion-item">
+                    Community trust is built through transparent results and exceptional service delivery. Consider the experience of <strong>Michael Reynolds</strong>, a homeowner in Islip, NY, who had been struggling with a stubborn kitchen infestation for over three months despite trying multiple retail store solutions:
+                </p>
+                <blockquote class="blog-motion-item" style="background: rgba(34, 197, 94, 0.08); padding: 1.5rem; border-left: 4px solid #16a34a; margin: 2rem 0; font-style: italic; border-radius: 8px;">
+                    "We tried everything off the shelf, but nothing worked long-term until we called Quick Pest Control Pro. Their certified technician carefully inspected our kitchen, placed stealth gel bait in unreachable gaps behind our built-in cabinets, and explained every step of the process. Within just 5 days, roach activity dropped to zero. It has been six months now, and our home remains completely pest-free. They are truly the top <a href="https://quickpestcontrolpro.com/pest-control-islip-ny" class="seo-link" target="_blank" rel="noopener">cockroach exterminator islip</a> service in Long Island!"
+                </blockquote>
+
+                <!-- --------------------------------------------------
+                     F&Q (FREQUENTLY ASKED QUESTIONS) SECTION
+                -------------------------------------------------- -->
+                <div class="faq-section blog-motion-item">
+                    <h2 style="border: none; margin-bottom: 2rem;">F&Q: Frequently Asked Questions</h2>
+                    
+                    <div class="faq-item">
+                        <div class="faq-question">
+                            Q1: How quickly can a professional exterminator clear a severe cockroach infestation in Islip?
+                            <i data-lucide="chevron-down"></i>
+                        </div>
+                        <div class="faq-answer">
+                            With our advanced micro-gel baiting systems and insect growth regulators, noticeable reduction occurs within 24 to 48 hours. Complete eradication of complex colony nests typically takes between 7 to 14 days, depending on structural conditions and humidity levels.
+                        </div>
+                    </div>
+
+                    <div class="faq-item">
+                        <div class="faq-question">
+                            Q2: Are the chemical pest control treatments safe for my children and household pets?
+                            <i data-lucide="chevron-down"></i>
+                        </div>
+                        <div class="faq-answer">
+                            Yes, absolutely. At Quick Pest Control Pro, we prioritize low-toxicity, eco-friendly, and target-specific solutions. Our treatments are discreetly applied in hidden cracks, crevices, and cabinet voids where children and pets cannot touch or access them.
+                        </div>
+                    </div>
+
+                    <div class="faq-item">
+                        <div class="faq-question">
+                            Q3: Why are cockroaches so common in coastal Long Island communities?
+                            <i data-lucide="chevron-down"></i>
+                        </div>
+                        <div class="faq-answer">
+                            Long Island's proximity to the water creates elevated humidity levels, high water tables, and dense sub-soil moisture. These environmental conditions are ideal for species like American and Oriental cockroaches to thrive outdoors and seek entry into warm homes during seasonal transitions.
+                        </div>
+                    </div>
+
+                    <div class="faq-item">
+                        <div class="faq-question">
+                            Q4: How can I prevent roaches from returning after professional treatment?
+                            <i data-lucide="chevron-down"></i>
+                        </div>
+                        <div class="faq-answer">
+                            Maintaining strict kitchen sanitation, eliminating moisture leaks, sealing structural wall entry points, and scheduling quarterly preventative perimeter sprays will guarantee your home remains 100% bug-free year-round.
+                        </div>
+                    </div>
+                </div>
+
+                <!-- --------------------------------------------------
+                     CONKLUTION (CONCLUSION) SECTION
+                -------------------------------------------------- -->
+                <div class="blog-motion-item" style="margin-top: 4rem; padding-top: 2rem; border-top: 2px solid rgba(0,0,0,0.08);">
+                    <h2>CONKLUTION</h2>
+                    <p>
+                        A cockroach infestation in your Long Island home is more than an embarrassing inconvenience—it poses a genuine health risk to your family and damages your property's value. While retail sprays offer temporary illusion of relief, long-lasting elimination demands scientific precision, structural understanding, and professional-grade pest management systems.
+                    </p>
+                    <p>
+                        By combining aggressive sanitation practices, structural sealing, and targeted non-repellent baits, you can permanently reclaim your living space. If you are experiencing persistent pest activity in Suffolk County, trust the top local professionals. Contact our expert team at <a href="https://quickpestcontrolpro.com/pest-control-islip-ny" class="seo-link" target="_blank" rel="noopener">cockroach exterminator islip</a> today to schedule your comprehensive home evaluation and enjoy a safer, cleaner, and healthier home environment!
+                    </p>
+                </div>
+
+            </article>
+        </div>
+    </section>
+
+    <!-- --------------------------------------------------
+         5. CONTACT FORM SECTION (NO OWNER DETAILS SHOWING)
+         Customer fills FormSpree / Web3Forms to send inquiry directly to you
+    -------------------------------------------------- -->
+    <section id="contact" class="contact-section">
+        <div class="container">
+            <div class="section-header motion-element">
+                <span class="section-subtitle">Get In Touch</span>
+                <h2 class="section-title">Send Us A Message</h2>
+            </div>
+
+            <div class="contact-wrapper">
+                <div class="glass-card motion-element" style="padding: 3.5rem 3rem;">
+                    
+                    <form class="contact-form" action="https://api.web3forms.com/submit" method="POST">
+                        
+                        <!-- Hidden Form Config -->
+                        <input type="hidden" name="access_key" value="YOUR_ACCESS_KEY_HERE">
+                        <input type="hidden" name="subject" value="New Customer Pest Lead From Website">
+                        <input type="hidden" name="from_name" value="QuickPestPro Lead">
+
+                        <!-- Field 1: Name -->
+                        <div class="form-group">
+                            <label>Your Name</label>
+                            <input type="text" name="name" class="form-control" placeholder="Enter your full name" required>
+                        </div>
+
+                        <!-- Field 2: Email -->
+                        <div class="form-group">
+                            <label>Email Address</label>
+                            <input type="email" name="email" class="form-control" placeholder="Enter your email address" required>
+                        </div>
+
+                        <!-- Field 3: Phone Number -->
+                        <div class="form-group">
+                            <label>Phone Number</label>
+                            <input type="tel" name="phone" class="form-control" placeholder="Enter your contact number" required>
+                        </div>
+
+                        <!-- Field 4: Message -->
+                        <div class="form-group">
+                            <label>Message</label>
+                            <textarea name="message" class="form-control" placeholder="Write your message or describe your pest issue here..." required></textarea>
+                        </div>
+
+                        <button type="submit" class="btn-primary" style="justify-content: center; width: 100%; margin-top: 1rem; padding: 1.1rem;">
+                            <span>Submit Details</span>
+                            <i data-lucide="send"></i>
+                        </button>
+                    </form>
+
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- --------------------------------------------------
+         FOOTER
+    -------------------------------------------------- -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <a href="#home" class="logo">
+                        <i data-lucide="shield-check"></i>
+                        <span>QuickPestPro</span>
+                    </a>
+                    <p>Premier eco-friendly pest extermination & environmental safety services across Islip and Long Island, New York.</p>
+                </div>
+
+                <div>
+                    <h4 class="footer-title">Quick Links</h4>
+                    <ul class="footer-links">
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#services">Services</a></li>
+                        <li><a href="#about">About Us</a></li>
+                        <li><a href="#blog">Pest Guide</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="footer-title">Our Services</h4>
+                    <ul class="footer-links">
+                        <li><a href="#services">Cockroach Control</a></li>
+                        <li><a href="#services">Termite Barrier</a></li>
+                        <li><a href="#services">Rodent Proofing</a></li>
+                        <li><a href="#services">Commercial IPM</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; 2026 Quick Pest Control Pro. All Rights Reserved. Designed with Apple-style smooth motion and glassmorphic UI.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- --------------------------------------------------
+         ADVANCED GSAP + APPLE-LIKE MOTION ENGINE
+    -------------------------------------------------- -->
+    <script>
+        // Initialize Lucide Icons
+        lucide.createIcons();
+
+        // Register GSAP ScrollTrigger
+        gsap.registerPlugin(ScrollTrigger);
+
+        document.addEventListener("DOMContentLoaded", () => {
+            
+            /* 1. Header Entrance Motion */
+            gsap.from("header", {
+                y: -80,
+                opacity: 0,
+                duration: 1.2,
+                ease: "power4.out"
+            });
+
+            /* 2. Hero Section Staggered Reveal */
+            gsap.from(".hero-content .motion-element", {
+                y: 60,
+                opacity: 0,
+                duration: 1.1,
+                stagger: 0.18,
+                ease: "power3.out",
+                delay: 0.2
+            });
+
+            /* 3. Hero Parallax Motion on Scroll */
+            gsap.to(".hero-content", {
+                scrollTrigger: {
+                    trigger: "#home",
+                    start: "top top",
+                    end: "bottom top",
+                    scrub: true
+                },
+                y: 100,
+                opacity: 0.3
+            });
+
+            /* 4. Section Headers Animation */
+            gsap.utils.toArray('.section-header').forEach(header => {
+                gsap.from(header, {
+                    scrollTrigger: {
+                        trigger: header,
+                        start: "top 85%",
+                        toggleActions: "play none none reverse"
+                    },
+                    y: 40,
+                    opacity: 0,
+                    duration: 1,
+                    ease: "power3.out"
+                });
+            });
+
+            /* 5. Services Cards Staggered Animation */
+            gsap.from(".service-card", {
+                scrollTrigger: {
+                    trigger: ".services-grid",
+                    start: "top 80%",
+                    toggleActions: "play none none reverse"
+                },
+                y: 50,
+                opacity: 0,
+                duration: 1,
+                stagger: 0.2,
+                ease: "power3.out"
+            });
+
+            /* 6. About Section Left/Right Split Motion */
+            gsap.from("#about .about-grid > div:first-child", {
+                scrollTrigger: {
+                    trigger: "#about",
+                    start: "top 75%"
+                },
+                x: -60,
+                opacity: 0,
+                duration: 1.2,
+                ease: "power3.out"
+            });
+
+            gsap.from("#about .about-image-wrapper", {
+                scrollTrigger: {
+                    trigger: "#about",
+                    start: "top 75%"
+                },
+                x: 60,
+                opacity: 0,
+                duration: 1.2,
+                ease: "power3.out"
+            });
+
+            /* 7. Testimonial Scale & Reveal Motion */
+            gsap.from(".testimonial-card", {
+                scrollTrigger: {
+                    trigger: "#testimonials",
+                    start: "top 80%"
+                },
+                scale: 0.9,
+                opacity: 0,
+                duration: 1.1,
+                ease: "back.out(1.4)"
+            });
+
+            /* 8. Blog Content Smooth Sequential Reveal */
+            gsap.utils.toArray('.blog-motion-item').forEach(item => {
+                gsap.from(item, {
+                    scrollTrigger: {
+                        trigger: item,
+                        start: "top 88%",
+                        toggleActions: "play none none reverse"
+                    },
+                    y: 35,
+                    opacity: 0,
+                    duration: 0.9,
+                    ease: "power3.out"
+                });
+            });
+
+            /* 9. Contact Form Card Entrance */
+            gsap.from(".contact-wrapper", {
+                scrollTrigger: {
+                    trigger: "#contact",
+                    start: "top 80%"
+                },
+                y: 50,
+                opacity: 0,
+                duration: 1.1,
+                ease: "power3.out"
+            });
+
+            /* 10. Interactive FAQ Accordion */
+            const faqItems = document.querySelectorAll('.faq-item');
+            faqItems.forEach(item => {
+                const q = item.querySelector('.faq-question');
+                q.addEventListener('click', () => {
+                    const isActive = item.classList.contains('active');
+                    faqItems.forEach(i => i.classList.remove('active'));
+                    if(!isActive) {
+                        item.classList.add('active');
+                    }
+                });
+            });
+
+            /* 11. Subtle Parallax for Ambient Background Orbs */
+            gsap.to(".glow-orb-1", {
+                scrollTrigger: {
+                    trigger: "body",
+                    start: "top top",
+                    end: "bottom bottom",
+                    scrub: 1
+                },
+                y: 300,
+                x: 100
+            });
+
+            gsap.to(".glow-orb-2", {
+                scrollTrigger: {
+                    trigger: "body",
+                    start: "top top",
+                    end: "bottom bottom",
+                    scrub: 1.5
+                },
+                y: -300,
+                x: -100
+            });
+        });
+    </script>
+</body>
+</html>
